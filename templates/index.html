@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="UTF-8">
+  <title>Кошик товарів</title>
+  <link rel="stylesheet" href="static/style.css">
+</head>
+<body>
+  <main class="container">
+    <h1>Кошик товарів</h1>
+    <section class="summary">
+      <div class="summary-item">
+        <span>Сумарна кількість:</span>
+        <span>{{ total_qty }}</span>
+      </div>
+      <div class="summary-item">
+        <span>Загальна вартість:</span>
+        <span>{{ total_cost }} грн</span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Товари</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Назва</th>
+            <th>Категорія</th>
+            <th>Ціна</th>
+            <th>К-сть</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for item in items %}
+          <tr>
+            <td>{{ item.name|capitalize }}</td>
+            <td>{{ item.category }}</td>
+            <td>{{ item.price }} грн</td>
+            <td>{{ item.qty }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+      <div class="subsection">
+        <b>Назви товарів з великої літери:</b>
+        <span>{{ cap_names|join(', ') }}</span>
+      </div>
+      <div class="subsection">
+        <b>Товари, ціна > 600 грн:</b>
+        <span>
+          {% if expensive %}
+            {% for item in expensive %}
+              {{ item.name }} ({{ item.price }} грн){% if not loop.last %}, {% endif %}
+            {% endfor %}
+          {% else %}Немає{% endif %}
+        </span>
+      </div>
+      <div class="subsection">
+        <b>Відсортовано за ціною (↑):</b>
+        <span>
+          {% for item in sorted_items %}
+            {{ item.name }} ({{ item.price }} грн){% if not loop.last %}, {% endif %}
+          {% endfor %}
+        </span>
+      </div>
+    </section>
+
+    <section>
+      <h2>Товари зі знижкою 10%</h2>
+      <table>
+        <thead>
+          <tr>
+            <th>Назва</th>
+            <th>Категорія</th>
+            <th>Ціна зі знижкою</th>
+            <th>К-сть</th>
+          </tr>
+        </thead>
+        <tbody>
+        {% for item in discounted %}
+          <tr>
+            <td>{{ item.name|capitalize }}</td>
+            <td>{{ item.category }}</td>
+            <td>{{ item.price }} грн</td>
+            <td>{{ item.qty }}</td>
+          </tr>
+        {% endfor %}
+        </tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>Вартість по категоріях</h2>
+      <ul>
+        {% for cat, sum in category_totals.items() %}
+        <li><b>{{ cat }}:</b> {{ sum }} грн</li>
+        {% endfor %}
+      </ul>
+    </section>
+  </main>
+</body>
+</html>
